@@ -1,11 +1,13 @@
 package com.barotable.api;
 
+import com.barotable.layout.LayoutService;
 import com.barotable.reservation.Reservation;
 import com.barotable.reservation.WebReservationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -18,6 +20,7 @@ import java.util.Map;
 public class OwnerApiController {
 
     private final WebReservationService service;
+    private final LayoutService layoutService;
 
     public record Change(String status, String table) {}
 
@@ -29,5 +32,10 @@ public class OwnerApiController {
         if (c.status() != null) r = service.changeStatus(no, ApiMaps.statusFromJs(c.status()));
         if (r == null) throw new IllegalArgumentException("바꿀 값이 없어요");
         return ApiMaps.reservation(r, true);
+    }
+
+    @PutMapping("/layout")
+    public List<Map<String, Object>> saveLayout(@RequestBody List<LayoutService.FloorIn> floors) {
+        return layoutService.save(floors);
     }
 }

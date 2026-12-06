@@ -29,4 +29,12 @@ public class Facility {
     @Column(nullable = false) private int y;
     @Column(nullable = false) private int w;
     @Column(nullable = false) private int h;
+
+    public static Facility create(Floor floor, FacilityKind kind, int x, int y, int w, int h) {
+        Facility f = new Facility();
+        f.floor = floor;
+        f.kind = kind;
+        f.x = x; f.y = y; f.w = w; f.h = h;
+        return f;
+    }
 }

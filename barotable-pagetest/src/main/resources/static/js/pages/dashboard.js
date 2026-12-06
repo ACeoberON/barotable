@@ -206,6 +206,7 @@
     $('#wk-minus').disabled = S.walk <= st.minParty;
     $('#wk-plus').disabled = S.walk >= st.maxParty;
     const box = $('#wk-list');
+    if (window.API && API.on) { $('#wk-find').disabled = true; box.innerHTML = '<p class="hint">워크인 배정은 아직 서버에 저장되지 않아 이 화면에서는 쓸 수 없어요.</p>'; return; }
     if (!S.walkOpen) { box.innerHTML = ''; return; }
     const cand = walkCandidates(RES).slice(0, 4);
     box.innerHTML = cand.length ? cand.map((t, i) => `<div class="row" style="justify-content:space-between;flex-wrap:nowrap;padding:10px 12px;border-radius:10px;${i === 0 ? 'background:var(--amber-soft)' : 'border:1px solid var(--line)'}">
@@ -226,6 +227,7 @@
   $('#wk-minus').addEventListener('click', () => { S.walk--; render(); });
   $('#wk-plus').addEventListener('click', () => { S.walk++; render(); });
   $('#wk-find').addEventListener('click', () => { S.walkOpen = true; render(); });
+  if (window.API && API.on) $('#demo-reset').hidden = true;
   $('#demo-reset').addEventListener('click', () => { BT.resetReservations(); S.sel = `BT-${TODAY.replace(/-/g, '')}-0021`; S.walkOpen = false; BT.toast('시연 데이터를 처음 상태로 되돌렸어요'); render(); });
 
   $('#tt-period').addEventListener('click',e => {

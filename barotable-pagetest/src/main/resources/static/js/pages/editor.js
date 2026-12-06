@@ -6,6 +6,7 @@
  */
 (function () {
   const $ = s => document.querySelector(s);
+  if (window.API && API.on) $('#editor-intro').textContent = '매장 배치에 맞춰 테이블·의자·구역을 배치하세요. 저장하면 서버에 저장되고, 손님 화면은 새로고침하면 반영됩니다. (구역 색·테이블 붙이기는 저장되지 않아요)';
   const W = 1000, H = 600, GRID = 10, ZMIN = 0.5, ZMAX = 2;
   let FL = BT.floors();
   const S = { floor: FL[0].id, sel: null, zoom: 1, dirty: false };
@@ -346,10 +347,26 @@
     s.classList.toggle('dirty', S.dirty);
     $('#layout-reset').textContent = resetArm ? '한 번 더 누르면 되돌림' : '처음 배치로';
   }
-  $('#layout-save').addEventListener('click', () => {
-    const res = validate(), box = $('#save-result'), errs = res.filter(r => r[0] === 'e');
-    if (!errs.length) { saveFloors(FL); S.dirty = false; renderSave(); }
-    const done = errs.length ? [] : [['o', '저장했어요. 손님 좌석도와 대시보드에 바로 반영됩니다.']];
+  $('#layout-save').addEventListener('click', async () => {
+    const res = validate(), box = $('#save-result'), errs = res.filter(r => r[0] === 'e'), btn = $('#layout-save');
+    let done = [];
+    if (!errs.length && window.API && API.on) {
+      btn.disabled = true;
+      try {
+        const idx = FL.findIndex(f => f.id === S.floor);
+        BT_DATA.FLOORS = await API.call('PUT', '/api/owner/layout', FL);
+        BT.sremove('bt.floors'); FL = BT.floors();
+        S.floor = (FL[idx] || FL[0]).id; S.sel = null; S.dirty = false;
+        done = [['o', '저장했어요. 손님 화면은 새로고침하면 반영됩니다.']];
+      } catch (err) {
+        done = [['e', err.message]];
+      }
+      btn.disabled = false;
+      render();
+    } else if (!errs.length) {
+      saveFloors(FL); S.dirty = false; renderSave();
+      done = [['o', '저장했어요. 손님 좌석도와 대시보드에 바로 반영됩니다.']];
+    }
     box.hidden = false;
     box.innerHTML = res.concat(done).map(([k, m]) => `<li class="${k}">${BT.esc(m)}</li>`).join('');
   });

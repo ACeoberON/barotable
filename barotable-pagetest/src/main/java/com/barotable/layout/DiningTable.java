@@ -53,4 +53,29 @@ public class DiningTable {
     /** 삭제 대신 숨김. 예약 기록이 있으면 FK 때문에 지울 수 없다 */
     @Column(nullable = false, columnDefinition = "tinyint(1)")
     private boolean active;
+
+    public static DiningTable create(String tableNo) {
+        DiningTable t = new DiningTable();
+        t.tableNo = tableNo;
+        return t;
+    }
+
+    public void update(Floor floor, Zone zone, int seats, TableShape shape, String tags, int x, int y, int w, int h, int rotation) {
+        this.floor = floor;
+        this.zone = zone;
+        this.seats = seats;
+        this.shape = shape;
+        this.tags = tags;
+        this.x = x; this.y = y; this.w = w; this.h = h;
+        this.rotation = rotation;
+        this.active = true;
+    }
+
+    public void hide() {
+        this.active = false;
+    }
+
+    public void leaveZone() {
+        this.zone = null;
+    }
 }
