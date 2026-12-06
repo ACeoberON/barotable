@@ -70,6 +70,7 @@
   document.querySelectorAll('main input, main select').forEach(el => {
     el.addEventListener(el.type === 'checkbox' || el.type === 'radio' || el.tagName === 'SELECT' ? 'change' : 'input', () => { dirty = true; preview(); });
   });
+  if (window.API && API.on) $('#save-state').insertAdjacentHTML('afterend', '<p class="hint">운영 조건은 아직 서버에 저장되지 않아 이 탭에서만 적용돼요.</p>');
   $('#s-save').addEventListener('click', () => {
     const v = read(), res = validate(v), errs = res.filter(r => r[0] === 'e');
     if (!errs.length) { BT.saveStore(v); dirty = false; }
