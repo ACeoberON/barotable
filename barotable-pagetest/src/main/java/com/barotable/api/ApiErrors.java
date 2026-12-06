@@ -1,5 +1,6 @@
 package com.barotable.api;
 
+import com.barotable.layout.LayoutService;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -26,6 +27,11 @@ public class ApiErrors {
     @ExceptionHandler({MethodArgumentNotValidException.class, HttpMessageNotReadableException.class})
     public ResponseEntity<Map<String, String>> invalid(Exception e) {
         return ResponseEntity.badRequest().body(Map.of("message", "입력값을 다시 확인해 주세요."));
+    }
+
+    @ExceptionHandler(LayoutService.BadLayout.class)
+    public ResponseEntity<Map<String, String>> badLayout(LayoutService.BadLayout e) {
+        return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class) // 예약번호 동시 발급 등 드문 충돌

@@ -1,6 +1,6 @@
 package com.barotable.api;
 
-import com.barotable.layout.*;
+import com.barotable.layout.LayoutService;
 import com.barotable.reservation.Reservation;
 import com.barotable.reservation.ReservationRepository;
 import com.barotable.reservation.ReservationStatus;
@@ -38,17 +38,10 @@ import java.util.*;
 public class BootController {
 
     private static final long STORE_ID = WebReservationService.STORE_ID;
-    private static final String[] ZONE_COLORS = {"teal", "slate", "amber", "indigo"};
-    private static final Map<FacilityKind, String> FACILITY_LABEL = Map.of(
-            FacilityKind.WINDOW, "창문", FacilityKind.WALL, "", FacilityKind.ENTRANCE, "입구",
-            FacilityKind.KITCHEN, "주방", FacilityKind.RESTROOM, "화장실", FacilityKind.STAIRS, "계단");
 
     private final StoreRepository storeRepository;
     private final StoreRuleRepository ruleRepository;
-    private final FloorRepository floorRepository;
-    private final ZoneRepository zoneRepository;
-    private final DiningTableRepository tableRepository;
-    private final FacilityRepository facilityRepository;
+    private final LayoutService layoutService;
     private final ReservationRepository reservationRepository;
     private final ObjectMapper objectMapper;
 
@@ -58,7 +51,7 @@ public class BootController {
         boolean owner = "owner".equals(scope) && session.getAttribute(StaffApiController.SESSION_KEY) != null;
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("store", store());
-        out.put("floors", floors());
+        out.put("floors", layoutService.floors());
         out.put("reservations", reservations(owner));
         if (owner) out.put("noShowHistory", noShowHistory());
         String js = "window.BT_DB = " + objectMapper.writeValueAsString(out) + ";\n";
@@ -87,56 +80,6 @@ public class BootController {
         m.put("allowSeatChoice", r.isSeatChoice());
         m.put("ai", r.getAiMode().name().toLowerCase());
         return m;
-    }
-
-    private List<Map<String, Object>> floors() {
-        List<Map<String, Object>> out = new ArrayList<>();
-        for (Floor f : floorRepository.findByStoreIdOrderBySortOrder(STORE_ID)) {
-            Map<String, Object> fm = new LinkedHashMap<>();
-            fm.put("id", "F" + f.getId());
-            fm.put("name", f.getName());
-
-            List<Map<String, Object>> zones = new ArrayList<>();
-            int i = 0;
-            for (Zone z : zoneRepository.findByFloorId(f.getId())) {
-                Map<String, Object> zm = new LinkedHashMap<>();
-                zm.put("id", "z" + z.getId());
-                zm.put("name", z.getName());
-                zm.put("x", z.getX()); zm.put("y", z.getY()); zm.put("w", z.getW()); zm.put("h", z.getH());
-                zm.put("color", ZONE_COLORS[i++ % ZONE_COLORS.length]);
-                zm.put("minParty", z.getMinParty());
-                zm.put("maxParty", z.getMaxParty());
-                zones.add(zm);
-            }
-            fm.put("zones", zones);
-
-            List<Map<String, Object>> fixtures = new ArrayList<>();
-            for (Facility x : facilityRepository.findByFloorId(f.getId())) {
-                Map<String, Object> xm = new LinkedHashMap<>();
-                xm.put("id", "fx" + x.getId());
-                xm.put("type", x.getKind().name().toLowerCase());
-                xm.put("label", FACILITY_LABEL.get(x.getKind()));
-                xm.put("x", x.getX()); xm.put("y", x.getY()); xm.put("w", x.getW()); xm.put("h", x.getH());
-                fixtures.add(xm);
-            }
-            fm.put("fixtures", fixtures);
-
-            List<Map<String, Object>> tables = new ArrayList<>();
-            for (DiningTable t : tableRepository.findByFloorIdAndActiveTrueOrderByTableNo(f.getId())) {
-                Map<String, Object> tm = new LinkedHashMap<>();
-                tm.put("id", t.getTableNo());
-                tm.put("seats", t.getSeats());
-                tm.put("shape", switch (t.getShape()) { case ROUND -> "round"; case SQUARE -> "rect"; case BAR -> "bar"; case ROOM -> "room"; });
-                tm.put("x", t.getX()); tm.put("y", t.getY()); tm.put("w", t.getW()); tm.put("h", t.getH());
-                tm.put("zone", t.getZone() == null ? null : "z" + t.getZone().getId());
-                tm.put("tags", t.getTags() == null || t.getTags().isBlank() ? List.of() : Arrays.stream(t.getTags().split(",")).map(String::trim).toList());
-                tm.put("combinable", false);
-                tables.add(tm);
-            }
-            fm.put("tables", tables);
-            out.add(fm);
-        }
-        return out;
     }
 
     /** 지난 7일부터 앞으로의 예약 */

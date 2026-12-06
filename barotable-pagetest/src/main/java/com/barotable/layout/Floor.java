@@ -27,4 +27,17 @@ public class Floor {
 
     @Column(name = "sort_order", nullable = false)
     private int sortOrder;
+
+    public static Floor create(Store store, String name, int sortOrder) {
+        Floor f = new Floor();
+        f.store = store;
+        f.name = name;
+        f.sortOrder = sortOrder;
+        return f;
+    }
+
+    public void update(String name, int sortOrder) {
+        this.name = name;
+        this.sortOrder = sortOrder;
+    }
 }

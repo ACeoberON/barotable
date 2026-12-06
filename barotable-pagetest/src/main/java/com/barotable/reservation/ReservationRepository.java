@@ -59,4 +59,8 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
                                com.barotable.reservation.ReservationStatus.VISITED)
             """)
     long countSameSlot(Long storeId, LocalDate date, LocalTime time);
+
+    boolean existsByTableId(Long tableId);
+
+    boolean existsByTableIdAndStatusAndVisitDateGreaterThanEqual(Long tableId, ReservationStatus status, LocalDate from);
 }

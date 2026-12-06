@@ -11,4 +11,6 @@ public interface TableUseRepository extends JpaRepository<TableUse, Long> {
     List<TableUse> findByTableIdAndEndedAtIsNull(Long tableId);
 
     Optional<TableUse> findByReservationId(Long reservationId);
+
+    boolean existsByTableId(Long tableId);
 }

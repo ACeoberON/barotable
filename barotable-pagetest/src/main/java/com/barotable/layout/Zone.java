@@ -35,4 +35,17 @@ public class Zone {
     @Column(nullable = false) private int y;
     @Column(nullable = false) private int w;
     @Column(nullable = false) private int h;
+
+    public static Zone create(Floor floor) {
+        Zone z = new Zone();
+        z.floor = floor;
+        return z;
+    }
+
+    public void update(String name, Integer minParty, Integer maxParty, int x, int y, int w, int h) {
+        this.name = name;
+        this.minParty = minParty;
+        this.maxParty = maxParty;
+        this.x = x; this.y = y; this.w = w; this.h = h;
+    }
 }

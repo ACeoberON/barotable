@@ -22,4 +22,6 @@ public interface DiningTableRepository extends JpaRepository<DiningTable, Long> 
     Optional<DiningTable> findByStoreAndNo(Long storeId, String tableNo);
 
     List<DiningTable> findByFloorIdOrderByTableNo(Long floorId);
+
+    List<DiningTable> findByFloorStoreId(Long storeId);
 }
