@@ -1,4 +1,3 @@
-/* Unified customer reservation steps: all four stages in the same header location */
 .site-head .wrap{flex-wrap:nowrap;min-height:66px}
 .site-head .head-store{white-space:nowrap}
 .unified-steps{margin-left:auto;display:flex;align-items:center;flex-wrap:nowrap;gap:8px;color:#92999c;white-space:nowrap}

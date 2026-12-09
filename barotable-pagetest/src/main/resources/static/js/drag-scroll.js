@@ -1,4 +1,4 @@
-/* HTML UI: 마우스로 누른 채 끌어서 스크롤 (포인터 이벤트). 손가락 스크롤은 브라우저 기본 동작 */
+/* 마우스로 누른 채 끌어서 스크롤 (포인터 이벤트). 손가락 스크롤은 브라우저 기본 동작 */
 (function(){
   const selector='.sheet-horizontal,.sheet-time-scroll,.booking-map-scroll,.sf-area,.tt-scroll,.list-scroll,.adm-table-scroll,body[data-screen="owner-dashboard"] .map-scroll,body[data-screen="owner-guests"] .map-scroll,body[data-screen="owner-editor"] #canvas-scroll,[data-drag-scroll]';
   let drag=null, suppressClick=false, suppressTimer=null;

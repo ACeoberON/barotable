@@ -1,4 +1,4 @@
-/* HTML UI: 운영 조건 보완
+/* 운영 조건 보완
  * - 휴무일 설정 카드 (매주 정기 휴무 + 특정 날짜 휴무, 이 브라우저에만 저장하는 시연 데이터) */
 (()=>{
  const host=document.querySelector('.owner-main')||document.querySelector('main');if(!host)return;
