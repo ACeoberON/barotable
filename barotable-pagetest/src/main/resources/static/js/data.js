@@ -1,9 +1,5 @@
 /* =========================================================
  * 바로테이블 화면 설계 확인용 - 하드코딩 데이터
- * 실제 서비스에서는 Spring Boot REST API / Thymeleaf 모델로 대체된다.
- *   GET /api/stores/{slug}            -> STORE
- *   GET /api/stores/{slug}/layout     -> STORE.floors
- *   GET /api/owner/reservations?date= -> OWNER_RESERVATIONS
  * 좌표계: 층마다 1000 x 600 캔버스 단위
  * ========================================================= */
 window.BT_DATA = (function () {
@@ -134,8 +130,7 @@ window.BT_DATA = (function () {
     ]
   };
 
-  /* 회원 로그인 (화면 확인용 시연 계정)
-   *   실제 구현: POST /member/login (Spring Security, 역할 MEMBER), 비밀번호는 서버에서 해시로 비교 */
+  /* 회원 로그인 (화면 확인용 시연 계정) */
   const MEMBERS = [
     { email: 'member@example.com', password: 'barotable', name: '김바로', phone: '010-1234-5678' }
   ];

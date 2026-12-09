@@ -6,9 +6,9 @@
   <title>바로테이블 · 예약 조회</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
-  <link rel="stylesheet" href="../static/css/app.css?v=20261207a" th:href="@{/css/app.css}">
-  <link rel="stylesheet" href="../static/css/responsive.css?v=20261207a" th:href="@{/css/responsive.css}">
-  <link rel="stylesheet" href="../static/css/ui.css?v=20261207a" th:href="@{/css/ui.css}">
+  <link rel="stylesheet" href="../static/css/app.css?v=20261209a" th:href="@{/css/app.css}">
+  <link rel="stylesheet" href="../static/css/responsive.css?v=20261209a" th:href="@{/css/responsive.css}">
+  <link rel="stylesheet" href="../static/css/ui.css?v=20261209a" th:href="@{/css/ui.css}">
 </head>
 <!-- C-07 비회원 예약 조회 · 취소 (이메일 조회 링크 + 예약번호·연락처 보조 조회) -->
 <body data-depth="0" data-screen="lookup" th:data-server="true">
@@ -24,7 +24,7 @@
 <div aria-live="polite" class="stack" id="lk-result"></div>
 </section>
 <section aria-labelledby="rs-title" class="card stack" id="lk-resend">
-<div><h2 id="rs-title">조회 링크를 잃어버렸나요?</h2><p class="card-sub">예약할 때 적은 이메일로 조회 링크를 다시 보내 드려요.</p></div>
+<div><h2 id="rs-title">조회 링크를 잃어버렸나요?</h2><p class="card-sub">메일 발송은 아직 구현되지 않았어요. 예약번호와 연락처로 조회해 주세요.</p></div>
 <form autocomplete="off" class="stack" id="rs-form">
 <div class="field"><label for="rs-email">이메일</label><input class="input" id="rs-email" inputmode="email" required="" type="email" value="taemin@example.com"/></div>
 <button class="btn btn-primary" type="submit">조회 링크 다시 받기</button>
@@ -43,13 +43,13 @@
 <p style="margin-top:16px"><a data-go="index" href="index.html" th:href="@{/}">← 매장 첫 화면</a></p>
 </main>
 
-  <script src="../static/js/data.js?v=20261207a" th:src="@{/js/data.js}"></script>
+  <script src="../static/js/data.js?v=20261209a" th:src="@{/js/data.js}"></script>
   <!-- 서버에서 열면 DB 값(매장·좌석도·예약)을 받아 하드코딩 데이터를 바꿔 끼운다. GitHub Pages에서는 src가 없어 건너뜀 -->
   <script th:src="@{/api/boot.js}"></script>
-  <script src="../static/js/db-sync.js?v=20261207a" th:src="@{/js/db-sync.js}"></script>
-  <script src="../static/js/common.js?v=20261207a" th:src="@{/js/common.js}"></script>
-  <script src="../static/js/member.js?v=20261207a" th:src="@{/js/member.js}"></script>
-  <script src="../static/js/pages/lookup.js?v=20261207a" th:src="@{/js/pages/lookup.js}"></script>
-  <script src="../static/js/drag-scroll.js?v=20261207a" th:src="@{/js/drag-scroll.js}"></script>
+  <script src="../static/js/db-sync.js?v=20261209a" th:src="@{/js/db-sync.js}"></script>
+  <script src="../static/js/common.js?v=20261209a" th:src="@{/js/common.js}"></script>
+  <script src="../static/js/member.js?v=20261209a" th:src="@{/js/member.js}"></script>
+  <script src="../static/js/pages/lookup.js?v=20261209a" th:src="@{/js/pages/lookup.js}"></script>
+  <script src="../static/js/drag-scroll.js?v=20261209a" th:src="@{/js/drag-scroll.js}"></script>
 </body>
 </html>
