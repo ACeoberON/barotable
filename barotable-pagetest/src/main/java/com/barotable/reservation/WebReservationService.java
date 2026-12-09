@@ -154,7 +154,14 @@ public class WebReservationService {
 
     /** 손님 취소: 확정 상태이고 방문 시각 전일 때만 */
     @Transactional
-    public Reservation cancelByGuest(Reservation r) {
+    public Reservation cancelByGuest(String no, String token, String phone, Long memberId) {
+        ruleRepository.findByIdForUpdate(STORE_ID);
+        Reservation r = reservationRepository.findByReservationNo(no).orElse(null);
+        boolean allowed = r != null && (
+                (token != null && token.equals(r.getLookupToken()))
+                || (phone != null && digits(phone).equals(digits(r.getGuestPhone())))
+                || (memberId != null && r.getAccount() != null && memberId.equals(r.getAccount().getId())));
+        if (!allowed) throw new IllegalArgumentException("예약을 찾을 수 없어요.");
         if (r.getStatus() == ReservationStatus.CANCELED) return r;
         if (r.getStatus() == ReservationStatus.NO_SHOW) throw new IllegalStateException("노쇼 처리된 예약이라 취소할 수 없어요");
         if (r.getStatus() != ReservationStatus.BOOKED) throw new IllegalStateException("이미 방문 처리된 예약이라 취소할 수 없어요");
@@ -178,4 +185,6 @@ public class WebReservationService {
         for (int i = 0; i < 22; i++) sb.append(TOKEN_CHARS.charAt(RANDOM.nextInt(TOKEN_CHARS.length())));
         return sb.toString();
     }
+
+    private static String digits(String s) { return s == null ? "" : s.replaceAll("\\D", ""); }
 }

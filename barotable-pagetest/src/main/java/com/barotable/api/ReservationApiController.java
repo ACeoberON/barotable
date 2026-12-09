@@ -78,14 +78,8 @@ public class ReservationApiController {
     @PostMapping("/{no}/cancel")
     @Transactional
     public ResponseEntity<?> cancel(@PathVariable String no, @RequestBody CancelRequest req, HttpSession session) {
-        Optional<Reservation> found = reservationRepository.findByReservationNo(no);
         Long memberId = (Long) session.getAttribute(MemberApiController.SESSION_KEY);
-        boolean allowed = found.isPresent() && (
-                (req.token() != null && req.token().equals(found.get().getLookupToken()))
-                || (req.phone() != null && digits(req.phone()).equals(digits(found.get().getGuestPhone())))
-                || (memberId != null && found.get().getAccount() != null && memberId.equals(found.get().getAccount().getId())));
-        if (!allowed) return ResponseEntity.status(404).body(Map.of("message", "예약을 찾을 수 없어요."));
-        return ResponseEntity.ok(ApiMaps.reservation(service.cancelByGuest(found.get()), true));
+        return ResponseEntity.ok(ApiMaps.reservation(service.cancelByGuest(no, req.token(), req.phone(), memberId), true));
     }
 
     private Optional<Reservation> findByNoAndPhone(String no, String phone) {

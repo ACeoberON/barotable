@@ -18,7 +18,7 @@ window.BT_DATA = (function () {
     slotLimit: 8,
     allowSeatChoice: true,
     noShowWarn: 2,
-    ai: 'local', // local(로컬 LLM, 기본) | external(외부 API, 선택) | off
+    ai: 'local', // local(규칙 파서 + 로컬 LLM 고정 응답, 기본) | off
     notify: { confirm: true, dayBefore: true }
   };
 

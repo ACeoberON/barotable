@@ -104,7 +104,7 @@ class WebApiTest {
         mvc.perform(post("/api/reservations").contentType(MediaType.APPLICATION_JSON).content(booking("T08", "12:00", 2)))
                 .andExpect(status().isConflict()).andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("단체석")));
 
-        // 메일 링크(토큰)로 조회, 예약번호+연락처로 조회
+        // 조회 링크(토큰)로 조회, 예약번호+연락처로 조회
         mvc.perform(get("/api/reservations/lookup").param("t", token))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.no").value(no)).andExpect(jsonPath("$.table").value("T03"));
         mvc.perform(post("/api/reservations/lookup").contentType(MediaType.APPLICATION_JSON)
