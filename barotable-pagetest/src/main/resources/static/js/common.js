@@ -127,10 +127,10 @@ window.BT = (function () {
    * 프로토타입은 예약번호로 토큰을 흉내 내서 만든다 (같은 예약이면 늘 같은 값). */
   function tokenOf(no) {
     const ABC = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    let h = 2166136261, out = '';
+    let out = '';
     for (let i = 0; i < 22; i++) {
-      for (const c of no + ':' + i) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
-      out += ABC[h % ABC.length];
+      const code = no.charCodeAt(i % no.length) + i * 7;
+      out += ABC[code % ABC.length];
     }
     return out;
   }
@@ -285,7 +285,7 @@ window.BT = (function () {
     if (/[?&]debug\b/.test(location.search)) showDebug();
     /* 발표용 화면 구성도 패널 (static/js/screen-map.js) */
     const sm = document.createElement('script');
-    sm.src = document.body.dataset.server === 'true' ? '/js/screen-map.js?v=20261209d' : '../'.repeat(Number(document.body.dataset.depth || 0) + 1) + 'static/js/screen-map.js?v=20261209d';
+    sm.src = document.body.dataset.server === 'true' ? '/js/screen-map.js?v=20261209e' : '../'.repeat(Number(document.body.dataset.depth || 0) + 1) + 'static/js/screen-map.js?v=20261209e';
     document.body.appendChild(sm);
     /* 매장 입장 화면의 영업시간 표시도 운영 조건을 따른다 */
     const ho = document.getElementById('h-open'), hb = document.getElementById('h-break'), h = store().hours;

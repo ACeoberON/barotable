@@ -8,10 +8,9 @@
   const pop = $('#chat-pop'), fab = $('#ai-fab'), body = $('#chat-body'), input = $('#chat-text');
   if (!pop || !fab) return;
   const st = BT.store();
-  /* 운영 조건의 AI 설정: 사용 안 함이면 채팅 버튼을 숨기고, 2단계 해석기 이름을 설정에 맞춘다 */
+  /* 운영 조건의 AI 설정: 사용 안 함이면 채팅 버튼을 숨긴다 */
   if (st.ai === 'off') { fab.hidden = true; return; }
-  const LLM = st.ai === 'external' || st.ai === 'openai' ? '외부 API' : '로컬 LLM';
-  const LLM_BY = LLM === '외부 API' ? '외부 API가' : '로컬 LLM이';
+  const LLM = '로컬 LLM';
   const slot = { date: null, time: null, party: null, requests: [], prefs: [] };
   let misses = 0, greeted = false;
 
@@ -77,7 +76,7 @@
 
     // 개인정보는 추출하지 않는다
     if (cut(/01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/)) out.phone = true;
-    cut(/[\w.+-]+@[\w-]+\.[\w.]+/) && (out.phone = true);
+    if (cut(/[\w.+-]+@[\w-]+\.[\w.]+/)) out.phone = true;
 
     // ----- 날짜 -----
     const monday = BT.parseDate(BT.TODAY); monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
