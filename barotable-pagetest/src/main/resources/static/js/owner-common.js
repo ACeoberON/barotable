@@ -51,7 +51,7 @@
       BT.toast(err.message);
     }
   });
-  // Quick links are real in-page anchors. Keep them within the embedded document.
+  // 바로가기는 같은 화면 안의 위치로 부드럽게 스크롤한다
   side.querySelectorAll('.side-shortcut').forEach(a => a.addEventListener('click', e => {
     const target=document.getElementById(a.getAttribute('href').slice(1));
     if(!target)return;

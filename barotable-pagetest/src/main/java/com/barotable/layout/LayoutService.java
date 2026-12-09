@@ -212,7 +212,6 @@ public class LayoutService {
                 tm.put("rotation", t.getRotation());
                 tm.put("zone", t.getZone() == null ? null : "z" + t.getZone().getId());
                 tm.put("tags", t.getTags() == null || t.getTags().isBlank() ? List.of() : Arrays.stream(t.getTags().split(",")).map(String::trim).toList());
-                tm.put("combinable", false);
                 tables.add(tm);
             }
             fm.put("tables", tables);

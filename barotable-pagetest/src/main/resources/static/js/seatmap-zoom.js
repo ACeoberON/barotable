@@ -1,4 +1,4 @@
-/* Inline seat-map zoom controls. Presentation-only: existing table selection and booking logic remain unchanged. */
+/* 좌석도 확대·축소 버튼. 보이는 크기만 바꾸고 좌석 선택·예약 동작은 그대로 둔다 */
 (function(){
   const body=document.body;
   if(!body || body.dataset.screen!=='reserve') return;

@@ -12,9 +12,8 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 /**
- * 예약 저장. 중복 예약 방지 순서:
- * 1. 트랜잭션 시작 → 2. 테이블 행 잠금(SELECT ... FOR UPDATE) → 3. 겹침 다시 확인 → 4. 저장 → 5. 커밋
- * 같은 테이블을 동시에 예약하려는 두 번째 요청은 2번에서 기다렸다가 3번에서 겹침을 발견해 거절된다.
+ * /dev/db 잠금 시연과 ReservationConcurrencyTest 에서만 쓰는 예약 저장 (테이블 행 잠금만 사용).
+ * 실제 손님 예약은 WebReservationService.create 가 운영조건 행 → 테이블 행 순서로 잠근다.
  */
 @Service
 @RequiredArgsConstructor
@@ -32,7 +31,7 @@ public class ReservationService {
 
     /**
      * 시연용: lock=false 면 잠금 없이 확인만 하고, holdMillis 만큼 확인과 저장 사이를 늦춘다.
-     * (잠금이 왜 필요한지 화면에서 보여 주기 위한 것. 실제 예약은 bookAsGuest 를 쓴다)
+     * (잠금이 왜 필요한지 /dev/db 화면에서 보여 주기 위한 것)
      */
     @Transactional
     public Reservation book(String reservationNo, Long tableId, String name, String phone, String email,

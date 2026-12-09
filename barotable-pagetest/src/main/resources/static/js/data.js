@@ -112,8 +112,7 @@ window.BT_DATA = (function () {
   const NOSHOW_HISTORY = { '010-5555-1212': 2, '010-9090-1010': 1 };
 
 
-  /* 서비스 관리자 화면 (v2 프로토타입에서 옮김)
-   *   GET /api/admin/owners?status=pending, POST /api/admin/owners/{id}/approve */
+  /* 서비스 관리자 화면 시연 데이터 (서버에 저장하지 않음) */
   const ADMIN = {
     stores: { total: 12, open: 11, check: 1 },
     todayReservations: 84,
