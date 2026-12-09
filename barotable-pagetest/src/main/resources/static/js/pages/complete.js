@@ -15,6 +15,6 @@
     <dt>연락처</dt><dd>${BT.esc(d.phone || '-')}</dd>
     <dt>테이블</dt><dd>${t.id} · ${t.seats}인석 · ${BT.esc(t.floorName)} ${BT.esc(z ? z.name : '')}</dd>
     ${d.request ? `<dt>요청사항</dt><dd>${BT.esc(d.request)}</dd>` : ''}`;
-  /* 메일 속 조회 링크와 같은 주소 (시연용 버튼) */
+  /* 조회 링크 주소 (시연용 버튼) */
   document.querySelector('#lk-open').setAttribute('href', BT.lookupUrl(no));
 })();
