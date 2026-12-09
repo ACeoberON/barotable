@@ -136,7 +136,7 @@ public class DbCheckService {
         return reservationRepository.countOverlaps(tableId, date, start, start.plusMinutes(dine));
     }
 
-    /** 예약 한 건 저장 (실제 서비스와 같은 방식: 테이블 행 잠금 → 겹침 확인 → 저장) */
+    /** 예약 한 건 저장 */
     public String book(Long tableId, LocalDate date, LocalTime start, int party, String name) {
         String no = demoNo("");
         try {

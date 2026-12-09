@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 
 /**
  * 손님 회원 API (로그인 상태는 서버 세션에 계정 번호만 저장)
@@ -77,7 +78,7 @@ public class MemberApiController {
     private ResponseEntity<?> authenticate(Account a, String password, HttpServletRequest http) {
         // 없는 계정·틀린 비밀번호·손님이 아닌 계정은 같은 문구로 (어느 쪽인지 알려 주지 않는다)
         if (a == null || a.getRole() != Role.CUSTOMER || a.getStatus() != AccountStatus.ACTIVE
-                || !a.getPasswordHash().startsWith("$2") || !ENCODER.matches(password, a.getPasswordHash()))
+                || !ENCODER.matches(password, a.getPasswordHash()))
             return ResponseEntity.status(401).body(Map.of("message", "이메일 또는 비밀번호가 맞지 않아요."));
         startSession(http, a);
         return ResponseEntity.ok(me(a));
@@ -93,9 +94,10 @@ public class MemberApiController {
     @Transactional(readOnly = true)
     public ResponseEntity<?> current(HttpSession session) {
         Long id = (Long) session.getAttribute(SESSION_KEY);
-        return id == null ? ResponseEntity.status(401).body(Map.of("message", "로그인이 필요해요."))
-                : accountRepository.findById(id).<ResponseEntity<?>>map(a -> ResponseEntity.ok(me(a)))
-                        .orElse(ResponseEntity.status(401).body(Map.of("message", "로그인이 필요해요.")));
+        if (id == null) return ResponseEntity.status(401).body(Map.of("message", "로그인이 필요해요."));
+        Optional<Account> a = accountRepository.findById(id);
+        if (a.isEmpty()) return ResponseEntity.status(401).body(Map.of("message", "로그인이 필요해요."));
+        return ResponseEntity.ok(me(a.get()));
     }
 
     @GetMapping("/reservations")

@@ -3,7 +3,6 @@
  * - GitHub Pages(정적)에서 열면: data.js의 MEMBERS로 흉내 (member@example.com / barotable)
  * - 로그인 상태는 sessionStorage('bt.member')에 저장한다. 비밀번호는 저장하지 않는다.
  * - 로그인하면 손님 화면 위쪽에 이름과 로그아웃이 보이고, 예약자 정보 화면(confirm)에 이름·연락처·이메일이 미리 채워진다.
- * 실제 구현: POST /member/login, POST /member/logout (Spring Security, 역할 MEMBER)
  */
 window.Member = (function () {
   const KEY = 'bt.member';

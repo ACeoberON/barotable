@@ -93,12 +93,15 @@ public class BootController {
         return out;
     }
 
-    /** 연락처별 누적 노쇼 횟수 (점주 화면 경고용) */
+    /** 연락처별 노쇼 횟수 중 예약 목록(지난 7일부터)에 없는 것. 화면이 목록 안의 노쇼와 더해 누적 횟수를 만든다 */
     private Map<String, Long> noShowHistory() {
         Map<String, Long> m = new TreeMap<>();
         LocalDate sentFrom = LocalDate.now().minusDays(7);
-        for (Reservation r : reservationRepository.findAll())
-            if (r.getStatus() == ReservationStatus.NO_SHOW && r.getVisitDate().isBefore(sentFrom)) m.merge(r.getGuestPhone(), 1L, Long::sum);
+        for (Reservation r : reservationRepository.findAll()) {
+            if (r.getStatus() == ReservationStatus.NO_SHOW && r.getVisitDate().isBefore(sentFrom)) {
+                m.put(r.getGuestPhone(), m.getOrDefault(r.getGuestPhone(), 0L) + 1);
+            }
+        }
         return m;
     }
 

@@ -131,6 +131,17 @@ class LayoutApiTest {
     }
 
     @Test
+    void 테이블_번호에_꺾쇠가_있으면_저장하지_않는다() throws Exception {
+        MockHttpSession s = staff("owner@example.com");
+        ArrayNode floors = floors(s);
+        ((ObjectNode) floors.get(0).get("tables").get(0)).put("id", "<b>1");
+
+        mvc.perform(put("/api/owner/layout").session(s).contentType(MediaType.APPLICATION_JSON).content(om.writeValueAsString(floors)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("테이블 번호")));
+    }
+
+    @Test
     void 로그인하지_않으면_저장할_수_없다() throws Exception {
         mvc.perform(put("/api/owner/layout").contentType(MediaType.APPLICATION_JSON).content("[]"))
                 .andExpect(status().isUnauthorized());

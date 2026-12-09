@@ -1,9 +1,7 @@
 /* C-07 비회원 예약 조회 · 취소
- * 1) 기본: 예약 완료 메일의 조회 링크(?t=토큰)로 들어오면 바로 예약을 보여 준다. 링크는 방문일이 지나면 만료.
- * 2) 링크를 잃어버리면 이메일을 넣어 다시 받는다. 예약이 있든 없든 같은 안내를 보여 준다 (예약 여부를 흘리지 않게).
- * 3) 보조: 예약번호 + 연락처가 모두 맞으면 보여 준다.
+ * 1) 기본: 조회 링크(?t=토큰)로 들어오면 바로 예약을 보여 준다. 링크는 방문일이 지나면 만료.
+ * 2) 보조: 예약번호 + 연락처가 모두 맞으면 보여 준다.
  * 취소는 방문 시간 전, 확정 상태일 때만. 기준 시각: BT.TODAY + BT.NOW (하드코딩)
- * 실제 구현: GET /reservations/lookup?t=…, POST /api/reservations/lookup/resend, POST /api/reservations/lookup
  */
 (function () {
   const $ = s => document.querySelector(s);
@@ -123,7 +121,7 @@
     }
     const r = BT.byToken(t);
     asking = false;
-    if (!r) { current = null; miss = '조회 링크가 올바르지 않아요. 아래에서 이메일로 새 링크를 받아 주세요.'; }
+    if (!r) { current = null; miss = '조회 링크가 올바르지 않아요. 예약번호와 연락처로 조회해 주세요.'; }
     else if (BT.tokenExpired(r)) { current = null; miss = '방문일이 지나 만료된 조회 링크예요. 지난 예약은 매장으로 문의해 주세요.'; }
     else { current = r; $('#lk-resend').hidden = true; }
     render();
@@ -135,7 +133,6 @@
   $('#rs-form').addEventListener('submit', e => {
     e.preventDefault();
     const email = $('#rs-email').value.trim();
-    // 실제 구현: 서버가 이 이메일의 유효한 예약마다 링크를 메일로 보낸다. 화면에는 예약 유무를 알리지 않는다.
     const msg = $('#rs-msg');
     msg.hidden = false;
     msg.textContent = '메일 발송은 아직 구현되지 않았어요. 예약번호와 연락처로 조회해 주세요.';

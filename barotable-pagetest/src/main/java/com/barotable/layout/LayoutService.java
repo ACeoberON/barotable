@@ -133,11 +133,11 @@ public class LayoutService {
         if (input == null || input.isEmpty()) throw new BadLayout("층이 하나 이상 있어야 해요");
         Set<String> nos = new HashSet<>();
         for (FloorIn f : input) {
-            if (f.name() == null || f.name().isBlank() || f.name().length() > 30) throw new BadLayout("층 이름은 1~30자로 적어 주세요");
+            if (f.name() == null || f.name().isBlank() || f.name().length() > 30 || f.name().contains("<") || f.name().contains(">")) throw new BadLayout("층 이름은 1~30자, < > 없이 적어 주세요");
             if (f.zones() == null || f.fixtures() == null || f.tables() == null) throw new BadLayout("좌석도 값이 비어 있어요");
             Set<String> zoneIds = new HashSet<>();
             for (ZoneIn z : f.zones()) {
-                if (z.name() == null || z.name().isBlank() || z.name().length() > 30) throw new BadLayout("구역 이름은 1~30자로 적어 주세요");
+                if (z.name() == null || z.name().isBlank() || z.name().length() > 30 || z.name().contains("<") || z.name().contains(">")) throw new BadLayout("구역 이름은 1~30자, < > 없이 적어 주세요");
                 num(z.x()); num(z.y()); num(z.w()); num(z.h());
                 zoneIds.add(z.id());
             }
@@ -147,14 +147,14 @@ public class LayoutService {
                 num(x.x()); num(x.y()); num(x.w()); num(x.h());
             }
             for (TableIn t : f.tables()) {
-                if (t.id() == null || t.id().isEmpty() || t.id().length() > 10) throw new BadLayout("테이블 번호는 1~10자로 적어 주세요");
+                if (t.id() == null || !t.id().matches("[0-9A-Za-z가-힣-]{1,10}")) throw new BadLayout("테이블 번호는 한글·영문·숫자·하이픈 1~10자로 적어 주세요");
                 if (!nos.add(t.id())) throw new BadLayout("테이블 번호 " + t.id() + "가 겹쳐요");
                 if (t.seats() == null || t.seats() < 1 || t.seats() > 20) throw new BadLayout("좌석 수는 1~20으로 적어 주세요");
                 if (t.shape() == null || !SHAPES.containsKey(t.shape())) throw new BadLayout("테이블 모양을 다시 확인해 주세요");
                 num(t.x()); num(t.y()); num(t.w()); num(t.h());
                 if (t.rotation() != null) num(t.rotation());
                 String tags = tags(t.tags());
-                if (tags != null && tags.length() > 100) throw new BadLayout("태그는 모두 합쳐 100자 이하로 적어 주세요");
+                if (tags != null && (tags.length() > 100 || tags.contains("<") || tags.contains(">"))) throw new BadLayout("태그는 모두 합쳐 100자 이하, < > 없이 적어 주세요");
                 if (t.zone() != null && !zoneIds.contains(t.zone())) throw new BadLayout("테이블 " + t.id() + "의 구역이 이 층에 없어요");
             }
         }
@@ -212,7 +212,6 @@ public class LayoutService {
                 tm.put("rotation", t.getRotation());
                 tm.put("zone", t.getZone() == null ? null : "z" + t.getZone().getId());
                 tm.put("tags", t.getTags() == null || t.getTags().isBlank() ? List.of() : Arrays.stream(t.getTags().split(",")).map(String::trim).toList());
-                tm.put("combinable", false);
                 tables.add(tm);
             }
             fm.put("tables", tables);

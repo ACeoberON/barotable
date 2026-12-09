@@ -1,9 +1,8 @@
-/* 바로테이블 서비스 관리자 — 운영 콘솔 UI (시연 데이터, 서버 연동 없음)
-   다른 고객·점주 화면의 데이터/기능은 변경하지 않습니다. */
+/* 서비스 관리자 화면 (시연 데이터, 서버 연동 없음). 다른 화면의 데이터는 바꾸지 않는다 */
 (function () {
   'use strict';
   const $ = s => document.querySelector(s);
-  const $$ = s => [...document.querySelectorAll(s)];
+  const $$ = s => Array.from(document.querySelectorAll(s));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DATA = BT_DATA.ADMIN;
   const STORAGE = 'bt.admin.console.v3';
@@ -35,10 +34,10 @@
   const BOOKING_MONTH = [68,62,73,71,77,80,69,72,85,80,79,94,83,76,67,71,80,78,86,82,92,88,73,74,90,83,70,90,81,84];
   let model;
   try { model = JSON.parse(sessionStorage.getItem(STORAGE)) || {}; } catch (_) {model = {};}
-  model.decisions ||= {};
-  model.storeStatus ||= {};
-  model.activity ||= [];
-  model.note ??= '';
+  if (!model.decisions) model.decisions = {};
+  if (!model.storeStatus) model.storeStatus = {};
+  if (!model.activity) model.activity = [];
+  if (model.note == null) model.note = '';
   try {
     const legacy = JSON.parse(sessionStorage.getItem(APPROVED_LEGACY)) || [];
     legacy.forEach(item => {if (item && item.id && !model.decisions[item.id]) model.decisions[item.id] = {status:'approved',time:item.time||'2026.10.16',reason:''}; });
@@ -50,9 +49,10 @@
   const storeLabels = {open:'운영 중',check:'점검 중',paused:'운영 중지'};
   const icon = {open:'●',check:'●',paused:'●'};
   const readableTime=()=>new Date().toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(/\.$/,'');
-  const approvals=()=>DATA.pending.map(p=>({...p,status:model.decisions[p.id]?.status||'pending',rejectReason:model.decisions[p.id]?.reason||''}));
-  const stores=()=>STORE_SEED.map(p=>({...p,status:model.storeStatus[p.id]||p.status})).concat(DATA.pending.filter(p=>(model.decisions[p.id]?.status||'pending')==='approved').map(p=>({id:p.id,name:p.store,area:p.area,category:p.category,tables:p.tables,status:model.storeStatus[p.id]||'open'})));
-  const events=()=>[...model.activity, ...DEFAULT_ACTIVITY];
+  const decisionOf = id => model.decisions[id] || {};
+  const approvals=()=>DATA.pending.map(p=>Object.assign({},p,{status:decisionOf(p.id).status||'pending',rejectReason:decisionOf(p.id).reason||''}));
+  const stores=()=>STORE_SEED.map(p=>Object.assign({},p,{status:model.storeStatus[p.id]||p.status})).concat(DATA.pending.filter(p=>(decisionOf(p.id).status||'pending')==='approved').map(p=>({id:p.id,name:p.store,area:p.area,category:p.category,tables:p.tables,status:model.storeStatus[p.id]||'open'})));
+  const events=()=>model.activity.concat(DEFAULT_ACTIVITY);
   function addEvent(type,title,desc){model.activity.unshift({time:readableTime(),type,title,desc});persist();}
   function pill(name,type){return `<span class="adm-chip ${type||''}">${esc(name)}</span>`;}
   function renderStats(){

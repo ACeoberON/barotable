@@ -1,4 +1,4 @@
-/* HTML UI: 좌석도 편집 - 구역·테이블 겹침 순서 */
+/* 좌석도 편집 - 구역·테이블 겹침 순서 */
 .map-canvas .map-zone{z-index:0!important;pointer-events:auto;}
 .map-canvas .map-zone .zone-label{pointer-events:none;}
 .map-canvas .map-fixture,.map-canvas .fx-item{z-index:2;}

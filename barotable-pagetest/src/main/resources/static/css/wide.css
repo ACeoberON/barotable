@@ -1,7 +1,3 @@
-/* =========================================================
-   Natural furniture floor plan
-   Visual-only layer: table geometry, seat count, shape and tags still use the existing data model.
-   ========================================================= */
 body[data-screen="reserve"] #map .map-canvas,
 body[data-screen="reserve"] #sf-map .map-canvas,
 body[data-screen="owner-editor"] #canvas .map-canvas,

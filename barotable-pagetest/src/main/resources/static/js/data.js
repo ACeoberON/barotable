@@ -1,9 +1,5 @@
 /* =========================================================
  * 바로테이블 화면 설계 확인용 - 하드코딩 데이터
- * 실제 서비스에서는 Spring Boot REST API / Thymeleaf 모델로 대체된다.
- *   GET /api/stores/{slug}            -> STORE
- *   GET /api/stores/{slug}/layout     -> STORE.floors
- *   GET /api/owner/reservations?date= -> OWNER_RESERVATIONS
  * 좌표계: 층마다 1000 x 600 캔버스 단위
  * ========================================================= */
 window.BT_DATA = (function () {
@@ -22,7 +18,7 @@ window.BT_DATA = (function () {
     slotLimit: 8,
     allowSeatChoice: true,
     noShowWarn: 2,
-    ai: 'local', // local(로컬 LLM, 기본) | external(외부 API, 선택) | off
+    ai: 'local', // local(규칙 파서 + 로컬 LLM 고정 응답, 기본) | off
     notify: { confirm: true, dayBefore: true }
   };
 
@@ -116,8 +112,7 @@ window.BT_DATA = (function () {
   const NOSHOW_HISTORY = { '010-5555-1212': 2, '010-9090-1010': 1 };
 
 
-  /* 서비스 관리자 화면 (v2 프로토타입에서 옮김)
-   *   GET /api/admin/owners?status=pending, POST /api/admin/owners/{id}/approve */
+  /* 서비스 관리자 화면 시연 데이터 (서버에 저장하지 않음) */
   const ADMIN = {
     stores: { total: 12, open: 11, check: 1 },
     todayReservations: 84,
@@ -134,8 +129,7 @@ window.BT_DATA = (function () {
     ]
   };
 
-  /* 회원 로그인 (화면 확인용 시연 계정)
-   *   실제 구현: POST /member/login (Spring Security, 역할 MEMBER), 비밀번호는 서버에서 해시로 비교 */
+  /* 회원 로그인 (화면 확인용 시연 계정) */
   const MEMBERS = [
     { email: 'member@example.com', password: 'barotable', name: '김바로', phone: '010-1234-5678' }
   ];

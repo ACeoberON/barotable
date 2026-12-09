@@ -1,4 +1,3 @@
-/* BAROTABLE UX refinement · UI only · 2026-10 */
 :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
   --bg:#f9fafb; --surface:#fff; --surface-2:#f4f5f6; --line:#e6e8ea;
   --ink:#26374A; --muted:#6c7770; --faint:#909a93;
@@ -29,7 +28,6 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .page-title { gap:14px; }
 .page-title h1,.admin-page-heading h1 { color:#26374A; letter-spacing:-.035em; }
 .badge,.adm-chip { font-weight:650; }
-/* One consistent 4-step reservation progress component */
 .steps.unified-steps { display:flex; align-items:center; justify-content:center; gap:5px; max-width:560px; margin-left:auto; }
 .steps.unified-steps > span { display:flex; align-items:center; gap:7px; min-width:0; padding:6px 9px; border:1px solid transparent; border-radius:999px; color:#87918a; white-space:nowrap; }
 .steps.unified-steps > span b { display:grid; place-items:center; width:23px; height:23px; flex:0 0 23px; border-radius:50%; background:#f0f2f0; color:#7d8880; font-size:11px; font-weight:700; }
@@ -39,7 +37,6 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .steps.unified-steps > span.done { color:#4e5e6f; }
 .steps.unified-steps > span.done b { background:#e4e8eb; color:#405A78; }
 .steps.unified-steps > i { display:block; width:16px; height:1px; flex:0 0 16px; background:#e2e4e6; }
-/* Booking calendar / contact details */
 .booking-overlay { background:rgba(23, 27, 31,.42) !important; backdrop-filter:blur(4px); }
 .booking-bottom-sheet { border:1px solid #e7e9eb !important; border-radius:20px !important; box-shadow:0 24px 70px rgba(27, 33, 39,.18) !important; overflow:hidden; }
 .sheet-top { border-bottom:1px solid #eeeeef; }
@@ -53,7 +50,6 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 #booking-contact-form .input:focus,#booking-contact-form .textarea:focus { border-color:#728495; box-shadow:0 0 0 3px rgba(82, 107, 134,.09); }
 #booking-contact-form .field-error { color:#a43f37; font-size:12px; font-weight:600; }
 #contact-error { border-radius:10px; }
-/* Owner timeline and compact reservation list */
 .owner-overview-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(300px,.9fr); gap:16px; align-items:start; }
 .owner-bottom-grid { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(280px,.8fr); gap:16px; align-items:start; }
 .owner-timeline-card { padding:16px !important; }
@@ -72,12 +68,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .owner-main .page-title { margin-bottom:14px; }
 .owner-main .card { min-width:0; }
 .owner-main .hint { line-height:1.5; }
-/* Owner seat editor */
 .ed-savebar { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
 .editor-preview-link { text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
 #canvas-scroll { max-width:100%; overflow:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
 #canvas-scroll.is-dragging { cursor:grabbing !important; user-select:none; }
-/* Admin information hierarchy, filters, status */
 .admin-main { max-width:1640px; padding:24px 22px 44px; }
 .admin-page-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:18px; }
 .admin-eyebrow,.adm-section-label { color:#7d8b81; font-size:10px; font-weight:750; letter-spacing:.08em; }
@@ -103,14 +97,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .adm-table tbody tr:hover { background:#fbfcfc; }
 .adm-chip { border-radius:999px; padding:5px 9px; font-size:11px; }
 .admin-activity-list { margin-top:8px; }
-/* Customer floor-plan zoom controls */
 .seatmap-zoom-controls { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:10px 0 0; padding:8px 10px; border:1px solid #eeeeef; border-radius:12px; background:#fcfcfd; }
 .seatmap-zoom-hint { flex:1 1 180px; min-width:0; color:#78837b; font-size:11px; line-height:1.4; }
 .seatmap-zoom-actions { display:flex; align-items:center; gap:5px; flex:0 0 auto; }
 .seatmap-zoom-actions button { display:grid; place-items:center; min-width:38px; min-height:38px; padding:0 9px; border:1px solid #e2e3e5; border-radius:9px; background:#fff; color:#35393d; font-weight:700; }
 .seatmap-zoom-actions button:disabled { opacity:.4; }
 .seatmap-zoom-actions output { min-width:42px; text-align:center; color:#6e7971; font-size:11px; font-variant-numeric:tabular-nums; }
-/* Horizontal overflow is intentional only inside these scroll areas */
 .booking-map-scroll,.map-scroll,.sf-area,.tt-scroll,.list-scroll,.adm-table-scroll,.sheet-horizontal,.sheet-time-scroll { max-width:100%; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
 .booking-map-scroll,.tt-scroll,.list-scroll,.adm-table-scroll,.sheet-horizontal,.sheet-time-scroll { cursor:grab; touch-action:pan-x pan-y; }
 .booking-map-scroll.is-dragging,.tt-scroll.is-dragging,.list-scroll.is-dragging,.adm-table-scroll.is-dragging,.sheet-horizontal.is-dragging,.sheet-time-scroll.is-dragging { cursor:grabbing !important; user-select:none; }
@@ -218,7 +210,6 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   .admin-kpis { gap:7px; }
   .admin-kpis .adm-kpi { padding:10px !important; }
 }
-/* BaroTable PC UX refinement — presentation only; data and reservation rules untouched */
 :root {
   --bt-ui-ink: #26374A;
   --bt-ui-muted: #718078;
@@ -273,7 +264,6 @@ body[data-screen] select:focus { border-color: #91a2b2; box-shadow: 0 0 0 3px rg
 body[data-screen] .card-head { gap: 12px; }
 body[data-screen] .card-sub { line-height: 1.55; }
 
-/* Unified popup rhythm across booking, seat preview and admin dialogs */
 body[data-screen] .booking-overlay,
 body[data-screen] .adm-modal-backdrop,
 body[data-screen] #admin-modal-backdrop {
@@ -303,7 +293,6 @@ body[data-screen] .sheet-close { border-radius: 50%; }
   body[data-screen] .adm-modal { max-width: min(760px, calc(100vw - 48px)); }
 }
 
-/* Customer: wide floor plan + sticky selection summary on desktop */
 @media (min-width: 1000px) {
   body[data-screen="reserve"] .booking-page {
     width: 100%; max-width: 1540px;
@@ -348,7 +337,6 @@ body[data-screen] .sheet-close { border-radius: 50%; }
   body[data-screen="reserve"] .booking-map-scroll { max-height: none; min-height: 0; }
 }
 
-/* Owner dashboard: related table is visibly linked between timeline, map and list */
 @media (min-width: 1000px) {
   body[data-screen="owner-dashboard"] .owner-main { padding: 24px clamp(22px, 2vw, 34px) 42px; }
   body[data-screen="owner-dashboard"] .owner-overview-grid {
@@ -377,7 +365,6 @@ body[data-screen="owner-dashboard"] #owner-seats .map-table.is-selected {
 body[data-screen="owner-dashboard"] #res-rows tr.on td:first-child { box-shadow: inset 3px 0 0 #526B86; }
 body[data-screen="owner-dashboard"] #res-rows tr.on { background: #eff2f4 !important; }
 
-/* Owner seat editor: desktop 3-zone workspace (tools / canvas / properties) */
 @media (min-width: 1000px) {
   body[data-screen="owner-editor"] .owner-main { padding: 22px clamp(18px, 2vw, 32px) 40px; }
   body[data-screen="owner-editor"] .editor {
@@ -413,7 +400,6 @@ body[data-screen="owner-dashboard"] #res-rows tr.on { background: #eff2f4 !impor
   body[data-screen="owner-editor"] .props { padding: 12px !important; }
 }
 
-/* Keep touch layouts native and comfortable */
 @media (max-width: 999px) {
   body[data-screen="owner-dashboard"] .owner-overview-grid { grid-template-columns: minmax(0,1fr) !important; }
   body[data-screen="owner-editor"] .editor { grid-template-columns: minmax(0,1fr) !important; }

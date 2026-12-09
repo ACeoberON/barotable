@@ -92,7 +92,7 @@
     const box = { x: clamp(snap(cx - p.w / 2), 0, W - p.w), y: clamp(snap(cy - p.h / 2), 0, H - p.h), w: p.w, h: p.h, rotation: 0 };
     let o;
     if (kind === 'table') {
-      o = Object.assign({ id: nextTableId(p.shape === 'room' ? 'R' : 'T'), seats: p.seats, shape: p.shape, tags: [], combinable: false }, box);
+      o = Object.assign({ id: nextTableId(p.shape === 'room' ? 'R' : 'T'), seats: p.seats, shape: p.shape, tags: [] }, box);
       f.tables.push(o); regroup(f);
     } else {
       o = Object.assign({ id: uid('fx'), type: p.type, label: p.label }, box);
@@ -296,7 +296,6 @@
           <div class="field"><label for="p-shape">모양</label><select class="select" id="p-shape">${SHAPES.map(([v, l]) => `<option value="${v}" ${t.shape === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
         </div>
         <div class="field"><label for="p-tags">특징 태그</label><input class="input" id="p-tags" value="${BT.esc(t.tags.join(', '))}" placeholder="예: 창가, 조용함"></div>
-        <label class="check" style="padding:8px 10px"><input type="checkbox" id="p-comb" ${t.combinable ? 'checked' : ''}><span>옆 테이블과 붙일 수 있음</span></label>
         <div class="table-custom-note"><strong>고객 예약 화면에 반영됩니다</strong><p>테이블 모양과 좌석 수에 따라 의자 표시가 자동으로 바뀝니다. 위치·크기·특징을 수정한 뒤 저장하면 고객 좌석도에도 같은 모습으로 표시됩니다.</p></div>
         ${sizeAndRotate(t, 'table')}`;
       if (!locked) $('#p-id').addEventListener('change', e => {
@@ -308,7 +307,6 @@
       $('#p-seats').addEventListener('change', e => { t.seats = clamp(Math.round(+e.target.value || 1), 1, 20); e.target.value = t.seats; touch(); renderCanvas(); renderFloors(); });
       $('#p-shape').addEventListener('change', e => { t.shape = e.target.value; touch(); renderCanvas(); });
       $('#p-tags').addEventListener('input', e => { t.tags = e.target.value.split(',').map(s => s.trim()).filter(Boolean); touch(); });
-      $('#p-comb').addEventListener('change', e => { t.combinable = e.target.checked; touch(); });
       bindCommon(t, 'table');
       if (locked) { $('#p-del').disabled = true; $('#p-del').title = '예약 또는 이용 중인 테이블'; }
       return;

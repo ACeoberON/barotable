@@ -1,7 +1,6 @@
 /* =========================================================
  * 바로테이블 화면 설계 확인용 - 공통
  * 구현 기능: 화면 이동, 달력 날짜 / 영업시간 슬롯 생성, (AI 채팅용) 시간 확인, 예약 상태 변경 · 좌석 규칙
- * 나머지 데이터는 모두 하드코딩
  * ========================================================= */
 window.BT = (function () {
   const D = window.BT_DATA;
@@ -10,12 +9,28 @@ window.BT = (function () {
   const YEAR = Number(TODAY.slice(0, 4)), MONTH = Number(TODAY.slice(5, 7));
   const WEEK = ['일', '월', '화', '수', '목', '금', '토'];
 
-  function sget(key, fallback) { try { const v = sessionStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } }
-  function sset(key, val) { try { sessionStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
-  function sremove(key) { try { sessionStorage.removeItem(key); } catch (e) {} }
+  function sget(key, fallback) {
+    try {
+      const v = sessionStorage.getItem(key);
+      return v ? JSON.parse(v) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+  function sset(key, val) {
+    try {
+      sessionStorage.setItem(key, JSON.stringify(val));
+    } catch (e) {
+    }
+  }
+  function sremove(key) {
+    try {
+      sessionStorage.removeItem(key);
+    } catch (e) {
+    }
+  }
 
-  /* 운영 조건(O-04)에서 저장한 값('bt.store')이 있으면 하드코딩 값 위에 덮어쓴다.
-   * 실제 구현: PUT /api/owner/settings -> GET /api/stores/{slug} */
+  /* 운영 조건(O-04)에서 저장한 값('bt.store')이 있으면 하드코딩 값 위에 덮어쓴다. */
   function store() {
     const o = sget('bt.store', null);
     if (!o) return D.STORE;
@@ -23,8 +38,7 @@ window.BT = (function () {
   }
   const saveStore = o => sset('bt.store', o);
   const resetStore = () => sremove('bt.store');
-  /* 좌석도 편집기(editor.js)에서 저장한 배치('bt.floors')가 있으면 그것을, 없으면 하드코딩 배치를 쓴다.
-   * 실제 구현: PUT /api/owner/layout -> GET /api/stores/{slug}/layout */
+  /* 좌석도 편집기(editor.js)에서 저장한 배치('bt.floors')가 있으면 그것을, 없으면 하드코딩 배치를 쓴다. */
   const floors = () => JSON.parse(JSON.stringify(sget('bt.floors', null) || D.FLOORS));
   function allTables(fl) {
     const out = [];
@@ -70,8 +84,7 @@ window.BT = (function () {
 
   /* ---------- 예약 상태 ----------
    * 원본은 BT_DATA.OWNER_RESERVATIONS + 손님 화면에서 만든 예약(draft) 하나.
-   * 취소·노쇼·방문·테이블 이동·워크인처럼 바뀐 부분만 sessionStorage('bt.res')에 쌓는다.
-   * 실제 구현: GET/PATCH /api/owner/reservations, POST /api/reservations/lookup */
+   * 취소·노쇼·방문·테이블 이동·워크인처럼 바뀐 부분만 sessionStorage('bt.res')에 쌓는다. */
   const NOW = D.OWNER_NOW;
   /* 서버에서 저장한 예약이면 서버가 정한 번호(draft.no), 정적 화면이면 시연용 번호 */
   const guestNo = d => d.no || ('BT-' + d.date.replace(/-/g, '') + '-0101');
@@ -110,16 +123,14 @@ window.BT = (function () {
   const isActive = r => r.status !== 'noshow' && r.status !== 'cancelled';
 
   /* ---------- 예약 조회 링크 (C-07) ----------
-   * 예약 완료 메일에 조회 링크(lookup?t=토큰)를 넣고, 링크만으로 예약을 보여 준다.
-   * 프로토타입은 예약번호로 토큰을 흉내 내서 만든다 (같은 예약이면 늘 같은 값).
-   * 실제 구현: 예약 저장 때 SecureRandom 128비트 이상 무작위 값을 만들어 예약.조회토큰(UK)에 저장,
-   *            토큰_만료일시 = 방문일 다음 날 0시. 조회 전용이며 다른 용도로 쓰지 않는다. */
+   * 조회 링크(lookup?t=토큰)만으로 예약을 보여 준다.
+   * 프로토타입은 예약번호로 토큰을 흉내 내서 만든다 (같은 예약이면 늘 같은 값). */
   function tokenOf(no) {
     const ABC = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    let h = 2166136261, out = '';
+    let out = '';
     for (let i = 0; i < 22; i++) {
-      for (const c of no + ':' + i) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
-      out += ABC[h % ABC.length];
+      const code = no.charCodeAt(i % no.length) + i * 7;
+      out += ABC[code % ABC.length];
     }
     return out;
   }
@@ -215,8 +226,8 @@ window.BT = (function () {
   }
   function timeCheck(time) {
     const h = store().hours, m = toMin(time);
-    if (m < toMin(h.open) || m >= toMin(h.close)) return { ok: false, reason: `영업시간(${h.open}–${h.close}) 밖이에요` };
-    if (m >= toMin(h.breakStart) && m < toMin(h.breakEnd)) return { ok: false, reason: `${h.breakStart}–${h.breakEnd}은 브레이크 타임이에요` };
+    if (m < toMin(h.open) || m >= toMin(h.close)) return { ok: false, reason: `영업시간(${h.open}~${h.close}) 밖이에요` };
+    if (m >= toMin(h.breakStart) && m < toMin(h.breakEnd)) return { ok: false, reason: `${h.breakStart}~${h.breakEnd}은 브레이크 타임이에요` };
     const dine = store().dineMinutes;
     if (m + dine > toMin(h.close)) return { ok: false, reason: `마지막 예약은 ${toHHMM(toMin(h.close) - dine)}까지예요` };
     if (m < toMin(h.breakStart) && m + dine > toMin(h.breakStart)) return { ok: false, reason: `브레이크 전 마지막 예약은 ${toHHMM(toMin(h.breakStart) - dine)}까지예요` };
@@ -274,7 +285,7 @@ window.BT = (function () {
     if (/[?&]debug\b/.test(location.search)) showDebug();
     /* 발표용 화면 구성도 패널 (static/js/screen-map.js) */
     const sm = document.createElement('script');
-    sm.src = document.body.dataset.server === 'true' ? '/js/screen-map.js?v=20261207a' : '../'.repeat(Number(document.body.dataset.depth || 0) + 1) + 'static/js/screen-map.js?v=20261207a';
+    sm.src = document.body.dataset.server === 'true' ? '/js/screen-map.js?v=20261210a' : '../'.repeat(Number(document.body.dataset.depth || 0) + 1) + 'static/js/screen-map.js?v=20261210a';
     document.body.appendChild(sm);
     /* 매장 입장 화면의 영업시간 표시도 운영 조건을 따른다 */
     const ho = document.getElementById('h-open'), hb = document.getElementById('h-break'), h = store().hours;

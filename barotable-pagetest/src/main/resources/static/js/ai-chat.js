@@ -1,8 +1,6 @@
 /* =========================================================
  * C-AI 채팅 예약 (좌석 선택 화면 팝업)
  * 화면 확인용: 서버 없이 규칙 기반 추출기(mockExtract)로 흉내 낸다.
- * 실제 서비스의 AI 해석 기본값은 로컬 LLM(Ollama)이고, 외부 API는 점주가 고를 때만 쓴다.
- * 실제 구현: POST /api/chat/extract  { message, context } -> { date, time, party, requests[] }
  * 원칙: 정해진 항목만 채우고, 없는 정보는 지어내지 않으며, 배정은 하지 않는다.
  * ========================================================= */
 (function () {
@@ -10,10 +8,9 @@
   const pop = $('#chat-pop'), fab = $('#ai-fab'), body = $('#chat-body'), input = $('#chat-text');
   if (!pop || !fab) return;
   const st = BT.store();
-  /* 운영 조건의 AI 설정: 사용 안 함이면 채팅 버튼을 숨기고, 2단계 해석기 이름을 설정에 맞춘다 */
+  /* 운영 조건의 AI 설정: 사용 안 함이면 채팅 버튼을 숨긴다 */
   if (st.ai === 'off') { fab.hidden = true; return; }
-  const LLM = st.ai === 'external' || st.ai === 'openai' ? '외부 API' : '로컬 LLM';
-  const LLM_BY = LLM === '외부 API' ? '외부 API가' : '로컬 LLM이';
+  const LLM = '로컬 LLM';
   const slot = { date: null, time: null, party: null, requests: [], prefs: [] };
   let misses = 0, greeted = false;
 
@@ -79,7 +76,7 @@
 
     // 개인정보는 추출하지 않는다
     if (cut(/01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/)) out.phone = true;
-    cut(/[\w.+-]+@[\w-]+\.[\w.]+/) && (out.phone = true);
+    if (cut(/[\w.+-]+@[\w-]+\.[\w.]+/)) out.phone = true;
 
     // ----- 날짜 -----
     const monday = BT.parseDate(BT.TODAY); monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
@@ -150,7 +147,6 @@
   function prevSlot(t) { return BT.toHHMM(BT.toMin(t) - (st.dineMinutes || 90)); }
 
   /* ---------- 2단계: 로컬 LLM (프로토타입: 고정 응답) ----------
-   * 실제 구현: 서버가 Ollama 소형 모델에 문장과 빈 항목을 넘기고 { date, time, party } JSON만 받는다.
    * 받은 값은 규칙 파서 결과와 똑같이 코드로 다시 검사한다(지난 날짜 여부, 영업시간, 인원 범위).
    * 여기서는 서버가 없으므로 아래 표에 있는 문장만 정해진 값을 돌려주고, 나머지는 빈 응답으로 둔다. */
   const LLM_FIXED = {

@@ -64,7 +64,7 @@
       BT.saveDraft({ name, phone, email, request, confirmed: true, no });
       return BT.go('complete');
     }
-    /* 서버: DB에 예약 저장 (테이블 행 잠금 → 규칙·겹침 확인 → 저장). 실패하면 이유를 보여 준다 */
+    /* 서버: DB에 예약 저장 (운영조건 행 잠금 → 테이블 행 잠금 → 규칙·겹침 확인 → 저장). 실패하면 이유를 보여 준다 */
     const btn = $('#finish-booking');
     if (btn) btn.disabled = true;
     API.post('/api/reservations', { table: t.id, date: d.date, time: d.time, party: d.party, name, phone, email: email || null, request: request || null })

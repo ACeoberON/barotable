@@ -76,7 +76,7 @@ public class Reservation {
     @Column(length = 200)
     private String request;
 
-    /** 비회원 메일 조회 링크용 22자 무작위 값. 회원 예약이면 null */
+    /** 비회원 조회 링크용 22자 무작위 값. 회원 예약이면 null */
     @Column(name = "lookup_token", unique = true, columnDefinition = "char(22)")
     private String lookupToken;
 

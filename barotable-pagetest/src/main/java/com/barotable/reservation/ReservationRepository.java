@@ -16,7 +16,7 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     /** 회원: 내 예약 */
     List<Reservation> findByAccountIdOrderByVisitDateDescStartTimeDesc(Long accountId);
 
-    /** 비회원: 메일 링크의 조회 토큰 */
+    /** 비회원: 조회 링크의 토큰 */
     Optional<Reservation> findByLookupToken(String lookupToken);
 
     /**

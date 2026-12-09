@@ -1,4 +1,3 @@
-/* Responsive polish: prevent narrow-screen overflow without changing data or APIs. */
 html,body{max-width:100%;overflow-x:clip}
 body{min-width:0}
 img,svg,video,canvas{max-width:100%}

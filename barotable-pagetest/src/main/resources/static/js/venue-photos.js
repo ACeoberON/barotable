@@ -1,4 +1,4 @@
-/* HTML UI: 매장 대표 사진을 ‹ › 버튼으로 넘긴다 */
+/* 매장 대표 사진을 ‹ › 버튼으로 넘긴다 */
 (()=>{
  const grid=document.querySelector('.venue-photo-grid');if(!grid)return;
  const main=grid.querySelector('.venue-photo-large'),small=grid.querySelector('.venue-photo-small');
