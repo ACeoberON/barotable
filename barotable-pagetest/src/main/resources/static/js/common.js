@@ -283,10 +283,6 @@ window.BT = (function () {
       <label class="proto-jump"><span class="sr-only">화면 이동</span><select id="proto-jump">${SCREENS.map(s => `<option value="${s[0]}" ${s[0] === cur ? 'selected' : ''}>${s[1]}  ${s[2]}</option>`).join('')}</select></label>`;
     document.body.prepend(bar);
     if (/[?&]debug\b/.test(location.search)) showDebug();
-    /* 발표용 화면 구성도 패널 (static/js/screen-map.js) */
-    const sm = document.createElement('script');
-    sm.src = document.body.dataset.server === 'true' ? '/js/screen-map.js?v=20261210a' : '../'.repeat(Number(document.body.dataset.depth || 0) + 1) + 'static/js/screen-map.js?v=20261210a';
-    document.body.appendChild(sm);
     /* 매장 입장 화면의 영업시간 표시도 운영 조건을 따른다 */
     const ho = document.getElementById('h-open'), hb = document.getElementById('h-break'), h = store().hours;
     if (ho) ho.textContent = `${h.open} – ${h.close}`;
