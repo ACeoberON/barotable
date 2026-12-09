@@ -52,7 +52,7 @@ public class StaffApiController {
 
     private ResponseEntity<?> authenticate(Account a, String password, HttpServletRequest http) {
         boolean staff = a != null && (a.getRole() == Role.OWNER || a.getRole() == Role.ADMIN);
-        if (!staff || !a.getPasswordHash().startsWith("$2") || !ENCODER.matches(password, a.getPasswordHash()))
+        if (!staff || !ENCODER.matches(password, a.getPasswordHash()))
             return ResponseEntity.status(401).body(Map.of("message", "이메일 또는 비밀번호가 맞지 않아요."));
         if (a.getStatus() != AccountStatus.ACTIVE)
             return ResponseEntity.status(403).body(Map.of("message", "아직 승인되지 않은 계정이에요. 서비스 관리자 승인 후 로그인할 수 있어요."));

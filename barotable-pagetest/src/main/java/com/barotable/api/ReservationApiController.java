@@ -20,7 +20,7 @@ import java.util.Optional;
 /**
  * 손님 화면 API
  *  POST /api/reservations              예약 저장 (C-04 '예약 확정하기')
- *  GET  /api/reservations/lookup?t=    메일 조회 링크로 예약 보기 (C-07)
+ *  GET  /api/reservations/lookup?t=    조회 링크(토큰)로 예약 보기 (C-07)
  *  POST /api/reservations/lookup       예약번호 + 연락처로 예약 보기 (C-07 보조)
  *  POST /api/reservations/{no}/cancel  손님 취소 (토큰 또는 연락처, 회원은 로그인 세션으로 본인 확인)
  */
@@ -57,7 +57,7 @@ public class ReservationApiController {
     @Transactional(readOnly = true)
     public ResponseEntity<?> byToken(@RequestParam("t") String token) {
         Optional<Reservation> r = reservationRepository.findByLookupToken(token);
-        if (r.isEmpty()) return ResponseEntity.status(404).body(Map.of("message", "조회 링크가 올바르지 않아요. 아래에서 이메일로 새 링크를 받아 주세요."));
+        if (r.isEmpty()) return ResponseEntity.status(404).body(Map.of("message", "조회 링크가 올바르지 않아요. 예약번호와 연락처로 조회해 주세요."));
         if (r.get().getTokenExpiresAt().isBefore(LocalDateTime.now()))
             return ResponseEntity.status(410).body(Map.of("message", "방문일이 지나 만료된 조회 링크예요. 지난 예약은 매장으로 문의해 주세요."));
         return ResponseEntity.ok(ApiMaps.reservation(r.get(), true));
@@ -68,9 +68,9 @@ public class ReservationApiController {
     @PostMapping("/lookup")
     @Transactional(readOnly = true)
     public ResponseEntity<?> byNoAndPhone(@Valid @RequestBody NoPhone req) {
-        return findByNoAndPhone(req.no(), req.phone())
-                .<ResponseEntity<?>>map(r -> ResponseEntity.ok(ApiMaps.reservation(r, true)))
-                .orElse(ResponseEntity.status(404).body(Map.of("message", "예약번호와 연락처가 맞는 예약이 없어요. 다시 확인해 주세요.")));
+        Optional<Reservation> r = findByNoAndPhone(req.no(), req.phone());
+        if (r.isEmpty()) return ResponseEntity.status(404).body(Map.of("message", "예약번호와 연락처가 맞는 예약이 없어요. 다시 확인해 주세요."));
+        return ResponseEntity.ok(ApiMaps.reservation(r.get(), true));
     }
 
     public record CancelRequest(String token, String phone) {}

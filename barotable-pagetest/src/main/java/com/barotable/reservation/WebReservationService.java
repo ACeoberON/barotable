@@ -20,7 +20,7 @@ import java.util.Optional;
 
 /**
  * 손님 화면(예약하기, 조회, 취소)과 점주 화면(상태 변경, 테이블 이동)에서 쓰는 예약 처리.
- * 저장 순서는 ReservationService 와 같다: 테이블 행 잠금 → 규칙·겹침 확인 → 저장.
+ * 저장 순서: 운영조건 행 잠금 → 테이블 행 잠금 → 규칙·겹침 확인 → 저장.
  */
 @Service
 @RequiredArgsConstructor
@@ -48,19 +48,19 @@ public class WebReservationService {
         StoreRule rule = ruleRepository.findByIdForUpdate(STORE_ID).orElseThrow();
         DiningTable found = tableRepository.findByStoreAndNo(STORE_ID, b.tableNo())
                 .orElseThrow(() -> new IllegalArgumentException("없는 테이블입니다: " + b.tableNo()));
-        // ① 테이블 행 잠금 (같은 테이블 예약끼리 순서대로 처리)
+        // 1. 테이블 행 잠금 (같은 테이블 예약끼리 순서대로 처리)
         DiningTable table = tableRepository.findByIdForUpdate(found.getId()).orElseThrow();
 
-        // ② 규칙 확인
+        // 2. 규칙 확인
         if (!table.isActive()) throw new IllegalStateException("사용하지 않는 테이블입니다");
         if (b.party() < rule.getMinParty() || b.party() > rule.getMaxParty())
             throw new IllegalStateException("예약 가능 인원은 " + rule.getMinParty() + "~" + rule.getMaxParty() + "명입니다");
         checkSeatRule(table, b.party());
         LocalTime t = b.time();
         if (t.isBefore(rule.getOpenTime()) || !t.isBefore(rule.getCloseTime()))
-            throw new IllegalStateException("영업시간(" + rule.getOpenTime() + "–" + rule.getCloseTime() + ") 밖이에요");
+            throw new IllegalStateException("영업시간(" + rule.getOpenTime() + "~" + rule.getCloseTime() + ") 밖이에요");
         if (rule.getBreakStart() != null && !t.isBefore(rule.getBreakStart()) && t.isBefore(rule.getBreakEnd()))
-            throw new IllegalStateException(rule.getBreakStart() + "–" + rule.getBreakEnd() + "은 브레이크 타임이에요");
+            throw new IllegalStateException(rule.getBreakStart() + "~" + rule.getBreakEnd() + "은 브레이크 타임이에요");
         LocalTime end = t.plusMinutes(rule.getDineMinutes());
         if (end.isAfter(rule.getCloseTime()) || end.isBefore(t))
             throw new IllegalStateException("마지막 예약은 " + rule.getCloseTime().minusMinutes(rule.getDineMinutes()) + "까지예요");
@@ -71,7 +71,7 @@ public class WebReservationService {
         if (b.date().isAfter(LocalDate.now().plusDays(BOOKING_DAYS)))
             throw new IllegalStateException("예약은 " + BOOKING_DAYS + "일 뒤까지만 받아요");
 
-        // ③ 겹침 확인 (잠금을 잡은 뒤라 다른 요청이 끼어들 수 없다)
+        // 3. 겹침 확인 (잠금을 잡은 뒤라 다른 요청이 끼어들 수 없다)
         if (reservationRepository.countOverlaps(table.getId(), b.date(), t, end) > 0)
             throw new IllegalStateException("이미 예약된 시간입니다. 다른 시간이나 테이블을 골라 주세요");
 
@@ -79,7 +79,7 @@ public class WebReservationService {
         if (rule.getSlotLimit() != null && reservationRepository.countSameSlot(STORE_ID, b.date(), t) >= rule.getSlotLimit())
             throw new IllegalStateException(t + "은 예약 한도(" + rule.getSlotLimit() + "팀)가 찼어요");
 
-        // ④ 저장
+        // 4. 저장
         Account account = accountId == null ? null : accountRepository.findById(accountId).orElse(null);
         String token = account == null ? newToken() : null;
         LocalDateTime expires = account == null ? b.date().plusDays(1).atStartOfDay() : null;

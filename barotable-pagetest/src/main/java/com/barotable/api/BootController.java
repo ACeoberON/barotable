@@ -97,8 +97,11 @@ public class BootController {
     private Map<String, Long> noShowHistory() {
         Map<String, Long> m = new TreeMap<>();
         LocalDate sentFrom = LocalDate.now().minusDays(7);
-        for (Reservation r : reservationRepository.findAll())
-            if (r.getStatus() == ReservationStatus.NO_SHOW && r.getVisitDate().isBefore(sentFrom)) m.merge(r.getGuestPhone(), 1L, Long::sum);
+        for (Reservation r : reservationRepository.findAll()) {
+            if (r.getStatus() == ReservationStatus.NO_SHOW && r.getVisitDate().isBefore(sentFrom)) {
+                m.put(r.getGuestPhone(), m.getOrDefault(r.getGuestPhone(), 0L) + 1);
+            }
+        }
         return m;
     }
 
