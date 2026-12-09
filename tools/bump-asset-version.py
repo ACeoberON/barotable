@@ -11,10 +11,4 @@ for p in glob.glob(os.path.join(root, 'templates', '**', '*.html'), recursive=Tr
     if k:
         io.open(p, 'w', encoding='utf-8', newline='').write(t)
         n += k
-# common.js가 불러오는 화면 구성도 스크립트
-cj = os.path.join(root, 'static', 'js', 'common.js')
-s = io.open(cj, encoding='utf-8', newline='').read()
-s2, k = re.subn(r"'static/js/screen-map\.js(?:\?v=[^']*)?'", f"'static/js/screen-map.js?v={VERSION}'", s)
-s2, k2 = re.subn(r"'/js/screen-map\.js(?:\?v=[^']*)?'", f"'/js/screen-map.js?v={VERSION}'", s2)
-io.open(cj, 'w', encoding='utf-8', newline='').write(s2)
-print('templates refs', n, 'common.js refs', k + k2)
+print('templates refs', n)
